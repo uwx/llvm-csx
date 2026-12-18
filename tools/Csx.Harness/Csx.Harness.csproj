@@ -8,6 +8,10 @@
     <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
     <AssemblyName>Csx.Harness</AssemblyName>
     <RootNamespace>Csx.Harness</RootNamespace>
+    <!-- The MSVC dev environment sets Platform=x64 as a global property on
+         some runners, which would move the output to bin/x64/Debug and break
+         the lit substitution. Pin the path. -->
+    <OutputPath>bin\$(Configuration)\</OutputPath>
   </PropertyGroup>
 
   <ItemGroup>
