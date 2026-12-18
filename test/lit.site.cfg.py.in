@@ -5,7 +5,8 @@ import os
 config.llvm_tools_dir = lit_config.substitute("@LLVM_TOOLS_BINARY_DIR@")
 config.llvm_obj_root = "@CMAKE_BINARY_DIR@"
 config.llvm_csx = lit_config.substitute("@CSX_TOOL@")
-config.csx_harness = lit_config.substitute("@CSX_HARNESS@")
+config.csx_dotnet = lit_config.substitute("@CSX_DOTNET@")
+config.csx_harness_dll = lit_config.substitute("@CSX_HARNESS_DLL@")
 config.filecheck = lit_config.substitute("@CSX_FILECHECK@")
 
 import lit.llvm

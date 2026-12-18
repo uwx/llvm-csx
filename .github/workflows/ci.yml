@@ -127,4 +127,5 @@ jobs:
 
       - name: Gate
         shell: bash
-        run: lit build/test
+        # Re-run verbosely on failure so the log carries the test's stderr.
+        run: lit build/test || lit -v build/test

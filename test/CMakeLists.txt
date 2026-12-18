@@ -3,13 +3,10 @@ llvm_canonicalize_cmake_booleans(BUILD_SHARED_LIBS)
 set(CSX_TOOL "${CMAKE_BINARY_DIR}/tools/llvm-csx/llvm-csx${CMAKE_EXECUTABLE_SUFFIX}")
 
 find_program(CSX_DOTNET NAMES dotnet dotnet.exe)
-if (CSX_DOTNET)
-  # `dotnet` by name: an absolute SDK path contains spaces, and the lit
-  # internal shell does not split a bare substitution into words.
-  set(CSX_HARNESS "dotnet ${CMAKE_CURRENT_SOURCE_DIR}/../tools/Csx.Harness/bin/Debug/net9.0/Csx.Harness.dll")
-else()
-  set(CSX_HARNESS "csx-harness")
+if (NOT CSX_DOTNET)
+  set(CSX_DOTNET "dotnet")
 endif()
+set(CSX_HARNESS_DLL "${CMAKE_CURRENT_SOURCE_DIR}/../tools/Csx.Harness/bin/Debug/net9.0/Csx.Harness.dll")
 
 find_program(CSX_FILECHECK NAMES FileCheck FileCheck.exe
              HINTS "$ENV{LLVM_TOOLS_DIR}" "${LLVM_TOOLS_BINARY_DIR}")

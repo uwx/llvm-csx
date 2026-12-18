@@ -11,7 +11,10 @@ config.test_source_root = os.path.dirname(os.path.abspath(__file__))
 config.test_exec_root = os.path.join(config.llvm_obj_root, "test")
 
 config.substitutions.append(("llvm-csx ", config.llvm_csx + " "))
-config.substitutions.append(("csx-harness ", config.csx_harness + " "))
+# Quote both paths: the Windows SDK path contains spaces, and the runner's
+# PATH may be in a form a native Windows process cannot use.
+config.substitutions.append(("csx-harness ",
+    '"%s" "%s" ' % (config.csx_dotnet, config.csx_harness_dll)))
 config.substitutions.append(("FileCheck ", config.filecheck + " "))
 
 # `not` is resolved through PATH by the shell; LLVM_TOOLS_DIR is where CI
